@@ -27,8 +27,10 @@
 
 ## 環境
 - OS: Kubuntu (Ubuntu 26.04 LTS)、シェル: zsh
-- シェルでは以下のエイリアスが有効になっている。素のコマンドが必要なときは `command <cmd>` を使う。
+- シェルでは以下のエイリアスと関数が有効になっている。素のコマンドが必要なときは `command <cmd>` (`cd` は `builtin cd`) を使う。
   - `cat` -> `batcat --paging=never` (出力が装飾される)
   - `ls` / `tree` -> `eza`
-  - `mv` -> `mv -i`、`cp` -> `cp -ir` (上書き時に確認待ちで止まる)
+  - `mv` -> `mv -i`、`cp` -> `cp -i` (上書き時に確認待ちで止まる)
+  - `mkdir` -> `mkdir -p`
   - `fd` -> `fdfind`
+  - `cd` -> zoxide (存在しないパスを渡すと、エラーにならず学習済みの別ディレクトリへ移動する)
