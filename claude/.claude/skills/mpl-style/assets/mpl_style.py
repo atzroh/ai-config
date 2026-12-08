@@ -20,9 +20,11 @@ from cycler import cycler
 from matplotlib.cm import ScalarMappable
 from matplotlib.colors import ListedColormap, Normalize
 
-# Okabe-Ito．朱色は参照線用に取っておき，系列の色には使わない
-OKABE_ITO = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#000000", "#F0E442"]
-C_REF = "#D55E00"  # 極限値・理論値の破線，注目点の丸
+# matplotlib の tab10 からグレーを除いた 9 色．グレーは参照線と紛れるため除く
+SERIES_COLORS = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
+                 "#8c564b", "#e377c2", "#bcbd22", "#17becf"]
+C_REF = "0.3"  # 極限値・理論値の破線
+C_MARK = "black"  # 注目点の丸と文字
 
 # 連続値のパラメータの系列は viridis の 0〜0.85 から取る (端の黄色は白背景で薄いため)
 PARAM_RANGE = (0.0, 0.85)
@@ -35,7 +37,7 @@ COMMON = {
     "axes.grid": True,
     "axes.axisbelow": True,
     "grid.alpha": 0.3,
-    "axes.prop_cycle": cycler(color=OKABE_ITO),
+    "axes.prop_cycle": cycler(color=SERIES_COLORS),
     "image.cmap": "viridis",
     # Computer Modern．cmr10 は太字を持たない
     "font.family": "serif",
@@ -99,7 +101,7 @@ def use_style(preset):
 
 def color_map(names):
     """系列名 -> 色 の対応を作る．同じ系列はどの図でも同じ色にするため，冒頭で 1 回だけ作る．"""
-    return {n: OKABE_ITO[i % len(OKABE_ITO)] for i, n in enumerate(names)}
+    return {n: SERIES_COLORS[i % len(SERIES_COLORS)] for i, n in enumerate(names)}
 
 
 def _param_cmap(cmap):

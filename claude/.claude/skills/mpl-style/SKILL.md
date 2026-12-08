@@ -1,6 +1,6 @@
 ---
 name: mpl-style
-description: The user's house style for every graph or plot made with Python (matplotlib, including seaborn or pandas .plot, which draw through matplotlib) - Okabe-Ito colors, Computer Modern fonts, size presets for paper (3.5in), paper-wide (7.0in) and slide (16:9), English labels with units like `Time $t$ [s]`, error bars, colormaps, reference lines, and saving to figures/ as PNG (300dpi) or PDF (asks which each time). Comes with a helper module (use_style, color_map, save). Use this skill whenever Python code is about to draw a chart, graph, plot, figure, heatmap, histogram, or any data visualization (e.g. 「グラフにして」「プロットして」「図を作って」「論文用の図」「スライド用のグラフ」「可視化して」), for reports, papers, slides, notebooks, or blog figures, even if the user does not mention style or matplotlib. Do not use it for Mermaid or other structural diagrams, or for charts built in HTML/JS.
+description: The user's house style for every graph or plot made with Python (matplotlib, including seaborn or pandas .plot, which draw through matplotlib) - matplotlib tab10 colors, Computer Modern fonts, size presets for paper (3.5in), paper-wide (7.0in) and slide (16:9), English labels with units like `Time $t$ [s]`, error bars, colormaps, reference lines, and saving to figures/ as PNG (300dpi) or PDF (asks which each time). Comes with a helper module (use_style, color_map, save). Use this skill whenever Python code is about to draw a chart, graph, plot, figure, heatmap, histogram, or any data visualization (e.g. 「グラフにして」「プロットして」「図を作って」「論文用の図」「スライド用のグラフ」「可視化して」), for reports, papers, slides, notebooks, or blog figures, even if the user does not mention style or matplotlib. Do not use it for Mermaid or other structural diagrams, or for charts built in HTML/JS.
 ---
 
 # Python のグラフ様式
@@ -20,13 +20,15 @@ Python (matplotlib) で作るグラフの様式をそろえるためのスキル
 ## 1. 始める前に確認すること
 
 - **用途 -> プリセット**: 図をどこに載せるかでサイズと文字の大きさが決まる。
-  | プリセット | 大きさ | 文字 | 用途 |
-  |---|---|---|---|
-  | `paper` | 3.5 x 2.6 in | 8 pt (目盛り・凡例 7 pt) | 論文・レポートの片段幅 (2 段組の 1 段) |
-  | `paper-wide` | 7.0 x 3.0 in | 8 pt (目盛り・凡例 7 pt) | 論文・レポートの全幅 |
-  | `slide` | 12.0 x 6.75 in | 18 pt (目盛り・凡例 16 pt)、太線 | 発表スライド |
+
+  | プリセット   | 大きさ         | 文字                             | 用途                                   |
+  | ------------ | -------------- | -------------------------------- | -------------------------------------- |
+  | `paper`      | 3.5 x 2.6 in   | 8 pt (目盛り・凡例 7 pt)         | 論文・レポートの片段幅 (2 段組の 1 段) |
+  | `paper-wide` | 7.0 x 3.0 in   | 8 pt (目盛り・凡例 7 pt)         | 論文・レポートの全幅                   |
+  | `slide`      | 12.0 x 6.75 in | 18 pt (目盛り・凡例 16 pt)、太線 | 発表スライド                           |
 
   Jupyter などで手元確認する図も、最終的に載せる先のプリセットで描く (あとで描き直さずに済むため)。載せる先が依頼から読み取れなければ質問する。
+
 - **保存形式**: PNG か PDF かは毎回ユーザーに聞く。保存しない (ノートブックで表示するだけの) 場合は聞かなくてよい。
   - PNG: 300 dpi、白背景
   - PDF: フォントを Type 42 で埋め込む (投稿先のチェックで Type 3 フォントが不可とされることがあるため)
@@ -47,10 +49,10 @@ Python (matplotlib) で作るグラフの様式をそろえるためのスキル
 
     uv run <script_name>.py
 """
-import numpy as np
-import matplotlib.pyplot as plt
 
-from mpl_style import use_style, color_map, scatter_kw, save, C_REF
+import matplotlib.pyplot as plt
+import numpy as np
+from mpl_style import C_REF, color_map, save, scatter_kw, use_style
 
 PRESET = "paper"
 FMT = "pdf"
@@ -93,14 +95,14 @@ if __name__ == "__main__":
 
 ### 全体
 
-| 項目 | 規則 |
-|---|---|
-| 枠・グリッド | 上と右の枠なし、薄いグリッド (`use_style` で設定済み) |
-| フォント | 文字・数式とも Computer Modern (`cmr10` + mathtext `cm`)。LaTeX の本文と見た目をそろえるため |
-| ラベル | 英語 + 数式。変数は `$t$` のように数式にする |
-| 単位 | `名前 記号 [単位]` (例: `Time $t$ [s]`、`Voltage $V$ [mV]`) |
-| タイトル | `paper` / `paper-wide` では付けない (説明は論文のキャプションで行うため)。`slide` では、何のデータのグラフかを短く付ける (例: `Top-1 accuracy by model`)。結論や解釈 (`... converges faster` など) は書かない |
-| パネルラベル | (a)(b) を付けるか、どこに置くかは図に応じて判断する。付けるなら、データに重ならない位置にする |
+| 項目         | 規則                                                                                                                                                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 枠・グリッド | 上と右の枠なし、薄いグリッド (`use_style` で設定済み)                                                                                                                                                         |
+| フォント     | 文字・数式とも Computer Modern (`cmr10` + mathtext `cm`)。LaTeX の本文と見た目をそろえるため                                                                                                                  |
+| ラベル       | 英語 + 数式。変数は `$t$` のように数式にする                                                                                                                                                                  |
+| 単位         | `名前 記号 [単位]` (例: `Time $t$ [s]`、`Voltage $V$ [mV]`)                                                                                                                                                   |
+| タイトル     | `paper` / `paper-wide` では付けない (説明は論文のキャプションで行うため)。`slide` では、何のデータのグラフかを短く付ける (例: `Top-1 accuracy by model`)。結論や解釈 (`... converges faster` など) は書かない |
+| パネルラベル | (a)(b) を付けるか、どこに置くかは図に応じて判断する。付けるなら、データに重ならない位置にする                                                                                                                 |
 
 ### 色 (既定値)
 
@@ -112,11 +114,11 @@ if __name__ == "__main__":
 
 変える場合も、同じ系列はどの図でも同じ色にする (その図のセットの中でそろえる)。
 
-- **系列の色**は Okabe-Ito (色覚の多様性に配慮した配色)。`color_map` で「系列名 -> 色」の対応を冒頭で 1 回作り、どの図でも同じ系列は同じ色にする。図ごとに描いた順で色を割り当てると、図をまたいで比べるときに混乱するため
-- 系列の色は 7 色。8 系列以上になると色が重複するので、重複した系列には線種 (`--`、`:`) かマーカーを足して区別できるようにする
-- **連続値のパラメータごとの系列** (例: 減衰比 ζ = 0.1, 0.3, …、温度、学習率) は、Okabe-Ito ではなく `param_colors(values)` で viridis の 0〜0.85 から値に比例して色を取る。色の明るさで値の大小が読み取れるため。端の明るい黄色は白背景で線が薄くなるので使わない。6 本までは凡例で示し、7 本以上は凡例の代わりに `param_colorbar(fig, ax, values, label)` でカラーバーを付ける。手法名などのカテゴリには使わない
-- 朱色 (`C_REF`) は参照線と強調用に取っておき、系列の色には使わない
-- **参照線**: 極限値・理論値は `C_REF` の破線 (`linestyle="--", linewidth=1`)。凡例に入れるか、線の近くにラベルを書く。y=0 などの基準線は細い実線 (`color="0.3", linewidth=0.8`)
+- **系列の色**は matplotlib の tab10 からグレーを除いた 9 色 (`SERIES_COLORS`)。グレーは参照線と紛れるため除く。黒は軸・文字と紛れて重く見えるため、系列には使わない。`color_map` で「系列名 -> 色」の対応を冒頭で 1 回作り、どの図でも同じ系列は同じ色にする。図ごとに描いた順で色を割り当てると、図をまたいで比べるときに混乱するため
+- 系列の色は 9 色。10 系列以上になると色が重複するので、重複した系列には線種 (`--`、`:`) かマーカーを足して区別できるようにする
+- **連続値のパラメータごとの系列** (例: 減衰比 ζ = 0.1, 0.3, …、温度、学習率) は、`SERIES_COLORS` ではなく `param_colors(values)` で viridis の 0〜0.85 から値に比例して色を取る。色の明るさで値の大小が読み取れるため。端の明るい黄色は白背景で線が薄くなるので使わない。6 本までは凡例で示し、7 本以上は凡例の代わりに `param_colorbar(fig, ax, values, label)` でカラーバーを付ける。手法名などのカテゴリには使わない
+- 参照線と注目点は無彩色にする (`C_REF` は濃いグレー、`C_MARK` は黒)。有彩色はすべて系列で使っているため、どの系列とも紛れないようにする
+- **参照線**: 極限値・理論値は `C_REF` の破線 (`linestyle="--", linewidth=1`)。凡例に入れるか、線の近くにラベルを書く。y=0 などの基準線は細い実線 (`color="0.3", linewidth=0.8`)。どちらも同じグレーなので、破線か実線かで区別する
 - **カラーマップ**: 0 以上の値 (密度、強度など) は `viridis`。正負がある値は `RdBu_r` で、`norm=TwoSlopeNorm(0)` で 0 を中央の白に固定する。カラーバーには量と単位のラベルを付ける
 
 ### 軸
@@ -128,13 +130,13 @@ if __name__ == "__main__":
 
 ### 要素 (既定値)
 
-| 要素 | 既定 | 変えてよい例 |
-|---|---|---|
-| 凡例 | 図の中に枠付きで置く。線や棒、エラーバーに重なるときは `loc` を変えるか、`set_ylim` で余白を作る | 図の中に空きがない → 図の外に置く、線の端に直接ラベルを書く |
-| 誤差 | エラーバー (キャップあり。`errorbar.capsize` で設定済み)。折れ線でも棒でも同じ | 点が多くてバーが潰れる (目安 20 点超) → `errorevery` で数点おきにする、`fill_between` (alpha 0.2) の帯にする |
-| 散布図 | 中くらいの点、半透明、白の縁取り。`ax.scatter(x, y, **scatter_kw(PRESET))` | 点が数千以上 → 小さくして透明度を上げる。点が少ない → 不透明にする |
-| 棒 | グリッドは値の方向だけにする (縦棒なら `ax.grid(axis="x", visible=False)`)。棒の上に値を書く (`ax.bar_label(bars, fmt="%.2f")`)。ラベルが長くて斜めにしないと読めないときは横棒 (`barh`) にし、上から順に並ぶよう `ax.invert_yaxis()` を使う | 棒が多くて値が詰まる → 値を省く |
-| 注目点 | `C_REF` の丸で囲み (`marker="o", mfc="none", mec=C_REF`)、同じ色の文字を点の横に添える。矢印は使わない | 点から離れた位置にしか文字を置けない → 細い引き出し線を使う |
+| 要素   | 既定                                                                                                                                                                                                                                         | 変えてよい例                                                                                                 |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 凡例   | 図の中に枠付きで置く。線や棒、エラーバーに重なるときは `loc` を変えるか、`set_ylim` で余白を作る                                                                                                                                             | 図の中に空きがない → 図の外に置く、線の端に直接ラベルを書く                                                  |
+| 誤差   | エラーバー (キャップあり。`errorbar.capsize` で設定済み)。折れ線でも棒でも同じ                                                                                                                                                               | 点が多くてバーが潰れる (目安 20 点超) → `errorevery` で数点おきにする、`fill_between` (alpha 0.2) の帯にする |
+| 散布図 | 中くらいの点、半透明、白の縁取り。`ax.scatter(x, y, **scatter_kw(PRESET))`                                                                                                                                                                   | 点が数千以上 → 小さくして透明度を上げる。点が少ない → 不透明にする                                           |
+| 棒     | グリッドは値の方向だけにする (縦棒なら `ax.grid(axis="x", visible=False)`)。棒の上に値を書く (`ax.bar_label(bars, fmt="%.2f")`)。ラベルが長くて斜めにしないと読めないときは横棒 (`barh`) にし、上から順に並ぶよう `ax.invert_yaxis()` を使う | 棒が多くて値が詰まる → 値を省く                                                                              |
+| 注目点 | `C_MARK` の丸で囲み (`marker="o", mfc="none", mec=C_MARK`)、同じ色の文字を点の横に添える。矢印は使わない                                                                                                                                     | 点から離れた位置にしか文字を置けない → 細い引き出し線を使う                                                  |
 
 ## 4. よくある問題
 
